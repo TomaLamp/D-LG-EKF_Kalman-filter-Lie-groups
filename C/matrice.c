@@ -1,4 +1,5 @@
 #include "matrice.h"
+#include <string.h>
 
 int NbZero(double nb){
     int c = 0;
@@ -739,6 +740,18 @@ Matrix *MatPow(const Matrix *mat, uint16_t expos, Matrix *out){
 
     return out;
 
+}
+
+
+void formatMatrixName(const char *prefix, const char *rawTag, char *out){
+    char tag[32];
+    if(prefix == NULL || rawTag == NULL || out == NULL){
+        return;
+    }
+    sscanf(rawTag, "%s", tag);
+    strcpy(out, prefix);
+    strcat(out, "_");
+    strcat(out, tag);
 }
 
 

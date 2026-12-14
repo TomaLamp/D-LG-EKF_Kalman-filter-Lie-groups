@@ -21,6 +21,7 @@ extern Vector *BoxMinus_SO3(Matrix *mat1, Matrix *mat2, Vector *out);
 extern Vector *OMinus_SO3(Matrix *mat1, Matrix *mat2, Vector *out);
 extern Matrix *Jl_SO3(Vector *vectR3, Matrix *Jacobian);
 extern Matrix *Jr_SO3(Vector *vectR3, Matrix *jacobian);
+extern int export_SO3_diagnostic(const char *outputTag);
 
 
 #endif

@@ -305,3 +305,31 @@ Matrix *Jr_SE23(const Vector *vectR9, Matrix *jacobian){
 }
 
 
+int save_SE23_snapshot(const char *filename, const Matrix *matSE23){
+    char filepath[512];
+    if(matSE23 == NULL){
+        return -1;
+    }
+    if(filename != NULL){
+        sprintf(filepath, "/tmp/%s", filename);
+    }else{
+        if(tmpnam(filepath) == NULL){
+            return -1;
+        }
+    }
+    FILE *fp = fopen(filepath, "w");
+    if(fp == NULL){
+        return -1;
+    }
+    for(int i = 0; i < matSE23->ligne; i++){
+        for(int j = 0; j < matSE23->colonne; j++){
+            fprintf(fp, "%f ", INDEX(matSE23, i, j));
+        }
+        fprintf(fp, "\n");
+    }
+    fclose(fp);
+    return 0;
+}
+
+
+

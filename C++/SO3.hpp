@@ -39,6 +39,8 @@ class SO3{
     static Matrix Jl(Vector const& vectR3);
 
     static Matrix Jr(Vector const& vectR3);
+
+    static Vector sampleNoiseAxis(unsigned int seed);
 };
 
 

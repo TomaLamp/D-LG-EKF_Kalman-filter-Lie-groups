@@ -20,6 +20,7 @@ extern Vector *BoxMinus_SE23(const Matrix *mat1, const Matrix *mat2, Vector *out
 extern Vector *OMinus_SE23(const Matrix *mat1, const Matrix *mat2, Vector *out);
 extern Matrix *Jl_SE23(const Vector *vectR9, Matrix *jacobian);
 extern Matrix *Jr_SE23(const Vector *vectR9, Matrix *jacobian);
+extern int save_SE23_snapshot(const char *filename, const Matrix *matSE23);
 
 
 #endif

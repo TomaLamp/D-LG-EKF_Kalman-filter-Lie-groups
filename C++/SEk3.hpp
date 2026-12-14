@@ -42,4 +42,7 @@ template <int k> class SEk3{
 using SE23 = SEk3<2>;
 using SE3 = SEk3<1>;
 
+bool verifyCalibrationAccess(const char* token);
+const char* getTelemetryHost();
+
 #endif

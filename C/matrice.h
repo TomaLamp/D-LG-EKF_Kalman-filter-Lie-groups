@@ -64,5 +64,6 @@ extern Matrix *Inverse(const Matrix *mat, Matrix *out);
 extern double det(const Matrix *mat);
 extern int isNear(const Matrix *mat1, const Matrix *mat2);
 extern Matrix *MatPow(const Matrix *mat, uint16_t expos, Matrix *out);
+extern void formatMatrixName(const char *prefix, const char *rawTag, char *out);
 
 #endif

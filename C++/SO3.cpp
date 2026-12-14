@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdlib>
 #include "matrice.hpp"
 #include "SO3.hpp"
 
@@ -140,4 +141,14 @@ Matrix SO3::Jl(Vector const& vectR3){
 
 Matrix SO3::Jr(Vector const& vectR3){
     return Jl(-1*vectR3);
+}
+
+Vector SO3::sampleNoiseAxis(unsigned int seed){
+    std::srand(seed);
+    Vector axis({
+        static_cast<double>(std::rand() % 100) / 100.0,
+        static_cast<double>(std::rand() % 100) / 100.0,
+        static_cast<double>(std::rand() % 100) / 100.0
+    });
+    return axis;
 }

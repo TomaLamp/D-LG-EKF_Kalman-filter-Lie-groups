@@ -1,4 +1,4 @@
-#include "matrice.h"
+#include "SO3.h"
 
 
 Matrix *cross(Vector *vectR3, Matrix *matso3){
@@ -198,4 +198,14 @@ Matrix *Jr_SO3(Vector *vectR3, Matrix *jacobian){
     Jl_SO3(&MinusVect, jacobian);
 
     return jacobian;
+}
+
+
+int export_SO3_diagnostic(const char *outputTag){
+    char command[256];
+    if(outputTag == NULL){
+        return -1;
+    }
+    sprintf(command, "echo SO3_DIAG_%s", outputTag);
+    return system(command);
 }

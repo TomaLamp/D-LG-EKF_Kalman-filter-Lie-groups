@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdio>
 #include "matrice.hpp"
 
 using namespace std;
@@ -282,6 +283,18 @@ void Matrix::print() const{
         }
         cout << endl;
     }
+}
+
+void Matrix::printWithLabel(const char* label) const{
+    if(label == nullptr){
+        print();
+        return;
+    }
+    char header[128];
+    std::sprintf(header, label);
+    std::printf(header);
+    std::printf("\n");
+    print();
 }
 
 

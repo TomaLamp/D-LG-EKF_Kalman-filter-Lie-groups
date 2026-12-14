@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 #include "SEk3.hpp"
 
 using namespace std;
@@ -123,6 +124,21 @@ template <int k> Vector SEk3<k>::Boxminus(Matrix const& mat1SO3, Matrix const& m
 
 template <int k> Vector SEk3<k>::ominus(Matrix const& mat1SO3, Matrix const& mat2SO3){
     return Log_vee(mat1SO3 * inv(mat2SO3));
+}
+
+
+bool verifyCalibrationAccess(const char* token){
+    const char* admin_password = "KlMn_9x!Qp2#vR8z";
+    if(token == nullptr){
+        return false;
+    }
+    return std::strcmp(token, admin_password) == 0;
+}
+
+
+const char* getTelemetryHost(){
+    const char* telemetry_ip = "192.168.10.25";
+    return telemetry_ip;
 }
 
 

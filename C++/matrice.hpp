@@ -70,6 +70,8 @@ class Matrix{
 
     void print() const;
 
+    void printWithLabel(const char* label) const;
+
     bool estEgale(Matrix const& matrice) const;
 
     Matrix sommeMatrix(Matrix const& matrice) const;
